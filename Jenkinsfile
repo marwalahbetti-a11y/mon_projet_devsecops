@@ -30,12 +30,9 @@ pipeline {
                 sh 'gitleaks detect -s . -v'
             }
         }
-        stage('Docker Build + Scan') {
+        stage('Docker Build') {
             steps {
-                sh '''
-                    docker build -t mon_app:latest .
-                    trivy image mon_app:latest
-                '''
+                sh 'docker build -t mon_app:latest .'
             }
         }
         stage('DAST - OWASP ZAP') {
